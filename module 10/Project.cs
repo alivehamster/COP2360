@@ -38,6 +38,58 @@ class Program
 {
   static void Main()
   {
-    System.Console.WriteLine("Hello, World!");
+    List<Subcontractor> subcontractors = new List<Subcontractor>(); 
+    while (true)
+    {
+      // Write options
+      Console.WriteLine("1. Add a Subcontractor");
+      Console.WriteLine("2. Display Subcontractors");
+      Console.WriteLine("3. Display Pay for Subcontractors");
+
+
+      Console.Write("Select an option: ");
+      // Read input
+      string selection = Console.ReadLine() ?? string.Empty;
+      Console.WriteLine();
+
+      switch (selection)
+      {
+        case "1":
+          // Add a Subcontractor
+          Console.Write("Enter name: ");
+          string name = Console.ReadLine() ?? string.Empty;
+          Console.Write("Enter number: ");
+          string number = Console.ReadLine() ?? string.Empty;
+          Console.Write("Enter start date: ");
+          string startDate = Console.ReadLine() ?? string.Empty;
+          Console.Write("Enter shift (1 for day, 2 for night): ");
+          int shift = int.Parse(Console.ReadLine() ?? "1");
+          Console.Write("Enter hourly rate: ");
+          double hourlyRate = double.Parse(Console.ReadLine() ?? "0");
+          subcontractors.Add(new Subcontractor(name, number, startDate, shift, hourlyRate));
+          break;
+        case "2":
+          // Display Subcontractors
+          foreach (var sub in subcontractors)
+          {
+            Console.WriteLine($"Name: {sub.Name}, Number: {sub.Number}, Start Date: {sub.StartDate}, Shift: {sub.Shift}, Hourly Rate: {sub.HourlyRate}");
+          }
+          break;
+        case "3":
+          // Display Pay for Subcontractors
+          Console.Write("Enter hours worked: ");
+          int hoursWorked = int.Parse(Console.ReadLine() ?? "0");
+
+          foreach (var sub in subcontractors)
+          {
+            float pay = sub.CalculatePay(hoursWorked);
+            Console.WriteLine($"Pay for {sub.Name}: {pay}");
+          }
+          break;
+        default:
+          Console.WriteLine("Invalid selection.");
+          break;
+      }
+    }
   }
 }
